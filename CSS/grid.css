@@ -1,0 +1,596 @@
+@import url(./reset.css);
+body {
+   width: 100%;
+   height: auto;
+   overflow-x: hidden;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+   z-index: 0;
+}
+
+header {
+   width: 100%;
+   text-align: center;
+   padding: 20px 0 0;
+}
+
+main {
+   width: 100%;
+   display: flex;
+   flex-direction: column;
+   align-items: center;
+}
+/*/////////////////////////////////////////////////*/
+
+/* Titulo de la pagina, con su imagen */
+nav {
+   margin-bottom: 20px;
+}
+nav span {
+   font-family: "Montserrat Subrayada", sans-serif;
+   font-size: 65px;
+   font-weight: 400;
+   font-style: normal;
+}
+.vinilo img {
+   position: relative;
+   top: 20px;
+   left: -5px;
+   right: 5px;
+}
+/*/////////////////////////////////////////////////*/
+
+/* Grid general con sus 4 columnas grid */
+.general {
+   display: grid;
+   grid-template-columns: repeat(4, 1fr);
+   grid-template-rows: 600px;
+   width: 90%;
+   max-width: 1200px;
+   height: 600px;
+   cursor: none;
+   position: relative;
+}
+.grid {
+   width: 100%;
+   height: 100%;
+   display: grid;
+   grid-template-columns: 1fr;
+   position: relative;
+   grid-row: 1/2;
+}
+.grid1 {
+   grid-template-rows: 50% 7% 43%;
+   grid-column: 1/2;
+}
+.grid2 {
+   grid-template-rows: 50% 20% 30%;
+   grid-column: 2/3;
+}
+.grid3 {
+   grid-template-rows: 50% 10% 40%;
+   grid-column: 3/4;
+}
+.grid4 {
+   grid-template-rows: 50% 15% 35%;
+   grid-column: 4/5;
+}
+/*/////////////////////////////////////////////////*/
+
+/* Etiqueta  que envulve a cada grid para redirecion local*/
+a {
+   text-decoration: none;
+   display: block;
+   width: 100%;
+   height: 100%;
+}
+/*/////////////////////////////////////////////////*/
+
+/* div de cada columna con los contenidos texto e imagen*/
+.caja {
+   grid-column: 1/2;
+   grid-row: 1/7;
+   position: relative;
+   overflow: hidden;
+   z-index: 1;
+}
+
+/* Texto con sus estilos*/
+.texto {
+   display: flex;
+   flex-direction: column;
+   justify-content: center;
+   align-items: center;
+   grid-column: 1/2;
+   grid-row: 1/2;
+}
+.t1 {
+   color: var(--Verde);
+}
+.t2 {
+   color: var(--Azul);
+}
+.t3 {
+   color: var(--Violeta);
+}
+.t4 {
+   color: var(--Gris);
+}
+.texto.t1 .fecha,
+.texto.t2 .fecha,
+.texto.t3 .fecha,
+.texto.t4 .fecha {
+   font-size: 20px;
+   text-decoration: underline;
+}
+.texto p {
+   font-family: "Anton", sans-serif;
+   text-align: center;
+   font-size: 40px;
+   z-index: 3;
+}
+.texto span {
+   position: relative;
+   z-index: 3;
+}
+
+/* Div con sus imagenes, estilos y tranformacion*/
+.imagen {
+   grid-column: 1/2;
+   grid-row: 3/4;
+   position: relative;
+   overflow: hidden;
+   z-index: 1;
+}
+.imagen::after {
+   content: "";
+   position: absolute;
+   top: 0;
+   left: 0;
+   width: 100%;
+   height: 100%;
+   background-size: cover;
+   background-position: center;
+   transition: transform 0.5s;
+}
+
+.imagen1::after {
+   background-image: url(../IMG/Detroit3.jpg);
+}
+
+.imagen2::after {
+   background-image: url(../IMG/tresor4.jpg);
+}
+.imagen3::after {
+   background-image: url(../IMG/House1.jpg);
+}
+
+.imagen4::after {
+   background-image: url(../IMG/FabrikLondon.jpg);
+}
+
+/* efecto de escalar la image de tamaño*/
+.grid1:hover .imagen1::after,
+.grid2:hover .imagen2::after,
+.grid3:hover .imagen3::after,
+.grid4:hover .imagen4::after {
+   transform: scale(1.3);
+}
+/*/////////////////////////////////////////////////*/
+
+/* Div cortina pra crear efecto cortina */
+.cortina {
+   width: 100%;
+   height: 100%;
+   position: absolute;
+   top: 100%;
+   transition: top 0.7s cubic-bezier(0.25, 0.1, 0.25, 1);
+   z-index: 0;
+}
+.c1 {
+   background-color: var(--Verde);
+}
+.c2 {
+   background-color: var(--Azul);
+}
+.c3 {
+   background-color: var(--Violeta);
+}
+.c4 {
+   background-color: var(--Gris);
+}
+/*/////////////////////////////////////////////////*/
+
+/* hover de cortina */
+.grid1:hover .caja .cortina,
+.grid2:hover .caja .cortina,
+.grid3:hover .caja .cortina,
+.grid4:hover .caja .cortina {
+   top: 0;
+}
+
+.hover-area {
+   width: 100%;
+   height: 100%;
+   position: absolute;
+   z-index: 2;
+}
+
+/* hover de texto*/
+.grid1:hover .texto p,
+.grid2:hover .texto p,
+.grid3:hover .texto p,
+.grid4:hover .texto p {
+   color: var(--Blanco);
+}
+.grid1:hover .texto span,
+.grid2:hover .texto span,
+.grid3:hover .texto span,
+.grid4:hover .texto span {
+   color: var(--Blanco);
+}
+/*/////////////////////////////////////////////////*/
+
+/* div para el efecto del cursor flotante*/
+.cursor {
+   display: none;
+   position: absolute;
+   background: rgba(12, 14, 20, 0.35);
+   border: 1px solid rgba(255, 255, 255, 0.58);
+   border-radius: 50%;
+   width: 62px;
+   height: 62px;
+   pointer-events: none;
+   z-index: 5;
+   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.2);
+   transition: left 0.08s ease-out, top 0.08s ease-out, transform 0.16s ease, opacity 0.16s ease;
+}
+
+.cursor::before {
+   content: "";
+   position: absolute;
+   inset: -5px;
+   border: 1px solid rgba(255, 255, 255, 0.22);
+   border-radius: 50%;
+   animation: cursorBreath 2.1s ease-in-out infinite;
+}
+/* Texto del curosr */
+.cursor-text {
+   position: absolute;
+   top: 50%;
+   left: 50%;
+   transform: translate(-50%, -50%);
+   font-family: "Bebas Neue", sans-serif;
+   font-size: 0.65rem;
+   letter-spacing: 0.08em;
+   color: rgba(255, 255, 255, 0.9);
+   text-transform: uppercase;
+   text-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+.general:hover .cursor {
+   transform: scale(1.02);
+}
+
+@keyframes cursorBreath {
+   0%,
+   100% {
+      transform: scale(1);
+      opacity: 0.35;
+   }
+   50% {
+      transform: scale(1.05);
+      opacity: 0.6;
+   }
+}
+
+@media (hover: none), (pointer: coarse) {
+   .general {
+      cursor: pointer;
+   }
+
+   .cursor {
+      display: none !important;
+   }
+}
+/*/////////////////////////////////////////////////*/
+/* dicvisor entre los grid y la primera imagen */
+.d1 {
+   height: 50px;
+}
+/*/////////////////////////////////////////////////*/
+
+/* Div donde se aplica el texto de la historia musical */
+.articulo {
+   display: flex;
+   flex-direction: column;
+   align-items: flex-start;
+   width: 90%;
+   max-width: 900px;
+   padding: 3rem 0;
+   gap: 0.7rem;
+   font-family: "Roboto", sans-serif;
+}
+.articulo h2 {
+   font-size: 1.6rem;
+   font-family: "Bebas Neue", sans-serif;
+   letter-spacing: 0.04em;
+   margin-bottom: 0.3rem;
+}
+.articulo h3 {
+   font-size: 1.2rem;
+   font-family: "Bebas Neue", sans-serif;
+   letter-spacing: 0.04em;
+   margin-top: 0.6rem;
+}
+.articulo p {
+   text-align: justify;
+   font-size: 1rem;
+   line-height: 1.7;
+}
+/*/////////////////////////////////////////////////*/
+
+/* div con als imagenes d elos artistas con efecto parrallax */
+.parallax {
+   background-size: cover;
+   background-attachment: fixed;
+   background-position: center;
+   width: 100%;
+   height: 500px;
+   position: relative;
+}
+.p1 {
+   background-image: url(../IMG/Padres.jpg);
+}
+.p2 {
+   background-image: url(../IMG/PionerosTrance.jpg);
+}
+.p3 {
+   background-image: url(../IMG/KNUCKLES.jpg);
+}
+.p4 {
+   background-image: url(../IMG/andy_c_live_on_stage-hd.jpg);
+}
+/*/////////////////////////////////////////////////*/
+
+/* contenedor con el nombre del artista que superpone a al imagen del mismo */
+.artista {
+   display: flex;
+   justify-content: center;
+   align-items: center;
+   position: absolute;
+   bottom: 20px;
+   left: 50%;
+   transform: translateX(-50%);
+   width: 60%;
+   max-width: 800px;
+   height: 70px;
+   color: var(--Blanco);
+   font-size: 28px;
+   font-family: "Montserrat Subrayada", sans-serif;
+   background-color: rgba(128, 128, 128, 0.566);
+   text-align: center;
+}
+/*/////////////////////////////////////////////////*/
+
+/* =========================================
+   TABLET (≤ 950px) — 2 columnas
+========================================= */
+@media (max-width: 950px) {
+   nav span {
+      font-size: 52px;
+   }
+   .vinilo img {
+      max-height: 80px;
+      top: 20px;
+      left: 0;
+      right: 5px;
+   }
+   .general {
+      grid-template-columns: repeat(2, 1fr);
+      grid-template-rows: repeat(2, 1fr);
+      width: 90%;
+      height: 600px;
+   }
+   .grid1 {
+      grid-template-rows: 43% 7% 50%;
+      grid-column: 1/2;
+      grid-row: 1/2;
+   }
+   .grid2 {
+      grid-template-rows: 30% 20% 50%;
+      grid-column: 2/3;
+      grid-row: 1/2;
+   }
+   .grid3 {
+      grid-template-rows: 40% 10% 50%;
+      grid-column: 1/2;
+      grid-row: 2/3;
+   }
+   .grid4 {
+      grid-template-rows: 35% 15% 50%;
+      grid-column: 2/3;
+      grid-row: 2/3;
+   }
+   .imagen {
+      grid-column: 1/2;
+      grid-row: 1/2;
+   }
+   .texto {
+      grid-column: 1/2;
+      grid-row: 3/4;
+      margin-bottom: 40px;
+   }
+   .texto p {
+      font-size: 26px;
+   }
+   .articulo {
+      width: 90%;
+      padding: 2.5rem 0;
+   }
+   .articulo p {
+      font-size: 0.95rem;
+   }
+   .parallax {
+      background-attachment: scroll;
+      height: 380px;
+   }
+   .artista {
+      font-size: 18px;
+      height: 50px;
+      width: 70%;
+   }
+}
+
+/* =========================================
+   MÓVIL GRANDE (≤ 600px) — 1 columna
+========================================= */
+@media (max-width: 600px) {
+   nav span {
+      font-size: 36px;
+   }
+   .vinilo img {
+      max-height: 55px;
+      top: 16px;
+      left: 0;
+      right: 5px;
+   }
+   .general {
+      grid-template-columns: 1fr;
+      grid-template-rows: repeat(4, 220px);
+      width: 92%;
+      height: auto;
+      overflow: hidden;
+      gap: 12px;
+   }
+   .grid {
+      border-radius: 14px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+   }
+   .grid1 {
+      grid-template-rows: 50% 0% 50%;
+      grid-column: 1/2;
+      grid-row: 1/2;
+   }
+   .grid2 {
+      grid-template-rows: 50% 0% 50%;
+      grid-column: 1/2;
+      grid-row: 2/3;
+   }
+   .grid3 {
+      grid-template-rows: 50% 0% 50%;
+      grid-column: 1/2;
+      grid-row: 3/4;
+   }
+   .grid4 {
+      grid-template-rows: 50% 0% 50%;
+      grid-column: 1/2;
+      grid-row: 4/5;
+   }
+   .imagen {
+      grid-column: 1/2;
+      grid-row: 1/2;
+   }
+   .texto {
+      color: var(--Blanco);
+      grid-column: 1/2;
+      grid-row: 3/4;
+      margin-top: 10px;
+   }
+   .t1,
+   .t2,
+   .t3,
+   .t4 {
+      color: #f6f6f6;
+   }
+   .texto p {
+      font-size: 20px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+   }
+   .texto .fecha {
+      font-size: 16px;
+      text-shadow: 0 2px 8px rgba(0, 0, 0, 0.65);
+   }
+   .cortina {
+      top: 0;
+      z-index: 3;
+      background: linear-gradient(180deg, rgba(16, 16, 22, 0.3) 0%, rgba(10, 10, 16, 0.65) 100%);
+   }
+   .c1,
+   .c2,
+   .c3,
+   .c4 {
+      background-color: rgba(18, 18, 26, 0.56);
+   }
+   .articulo {
+      width: 92%;
+      padding: 2rem 0;
+   }
+   .articulo p {
+      font-size: 0.875rem;
+   }
+   .articulo h2 {
+      font-size: 1.3rem;
+   }
+   .articulo h3 {
+      font-size: 1.05rem;
+   }
+   .parallax {
+      background-attachment: scroll;
+      background-size: cover;
+      height: 320px;
+   }
+   .artista {
+      font-size: 15px;
+      height: 44px;
+      width: 80%;
+   }
+}
+
+/* =========================================
+   MÓVIL PEQUEÑO (≤ 450px)
+========================================= */
+@media (max-width: 450px) {
+   nav span {
+      font-size: 28px;
+   }
+   .vinilo img {
+      max-height: 45px;
+      top: 12px;
+      left: 0;
+      right: 5px;
+   }
+   .general {
+      grid-template-rows: repeat(4, 180px);
+      width: 95%;
+      gap: 10px;
+   }
+   .texto p {
+      font-size: 18px;
+   }
+   .articulo {
+      width: 95%;
+      padding: 1.5rem 0;
+      gap: 0.5rem;
+   }
+   .articulo p {
+      font-size: 0.82rem;
+   }
+   .articulo h2 {
+      font-size: 1.15rem;
+   }
+   .articulo h3 {
+      font-size: 0.95rem;
+   }
+   .parallax {
+      height: 260px;
+   }
+   .artista {
+      font-size: 13px;
+      height: 38px;
+      width: 85%;
+   }
+}
+
